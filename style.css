@@ -567,10 +567,13 @@ body.resizing { cursor: col-resize; user-select: none; }
 .md-body ol.md-list { list-style: decimal; }
 
 /* Table */
+.md-body .md-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+}
 .md-body .md-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 14px 0;
   font-size: 12.5px;
 }
 .md-body .md-table th,
@@ -579,6 +582,13 @@ body.resizing { cursor: col-resize; user-select: none; }
   border: 1px solid var(--border);
   text-align: left;
   color: var(--text);
+  min-width: 100px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.md-body .md-table code {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .md-body .md-table th {
   background: var(--code-header-bg);

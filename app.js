@@ -331,7 +331,7 @@ function renderTable(lines) {
     return '<tr>' + cells.map(c => `<td>${inlineMarkup(escHtml(c))}</td>`).join('') + '</tr>';
   }).join('');
 
-  return `<table class="md-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
+  return `<div class="md-table-wrap"><table class="md-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`;
 }
 
 const LIST_ITEM_RE = /^(\s*)([-*+]|\d+[.)]) (.*)$/;
