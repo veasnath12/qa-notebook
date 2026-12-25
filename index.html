@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&A Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Khmer&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo">Q&amp;A</span>
+      <span class="logo-sub">Notebook</span>
+      <button class="btn-theme" id="btnTheme" title="Toggle theme">🌙</button>
+    </div>
+    <button class="btn-new" id="btnNew">+ New Entry</button>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" />
+    </div>
+    <ul class="entry-list" id="entryList"></ul>
+  </div>
+  <div class="sidebar-resizer" id="sidebarResizer"></div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-start">
+        <button class="btn-icon btn-back-mobile" id="btnBackMobile" title="Back">&#8592;</button>
+        <div class="breadcrumb" id="breadcrumb">Select or create an entry</div>
+      </div>
+      <div class="topbar-actions" id="topbarActions" style="display:none">
+        <button class="btn-icon btn-edit" id="btnEdit" title="Edit">&#9998;</button>
+        <button class="btn-icon btn-delete" id="btnDelete" title="Delete">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <div class="empty-state">
+        <div class="empty-icon">&#128218;</div>
+        <p>No entry selected.</p>
+        <p class="muted">Click <strong>+ New Entry</strong> to start recording.</p>
+      </div>
+    </div>
+
+    <div class="editor" id="editor" style="display:none">
+      <div class="editor-field">
+        <label id="labelQuestion">Question</label>
+        <textarea id="inputQuestion" placeholder="What did you ask Claude?"></textarea>
+      </div>
+      <div class="editor-field">
+        <label id="labelAnswer">Answer</label>
+        <textarea id="inputAnswer" placeholder="What did Claude answer?"></textarea>
+      </div>
+      <div class="editor-field">
+        <label><span id="labelTag">Tag</span> <span class="muted" id="labelTagOptional">(optional)</span></label>
+        <input type="text" id="inputTag" placeholder="e.g. Android, Kotlin, MVI" />
+      </div>
+      <div class="editor-actions">
+        <button class="btn-cancel" id="btnCancel">Cancel</button>
+        <button class="btn-save" id="btnSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="entries.js" onerror="window.__QA_ENTRIES__=window.__QA_ENTRIES__||[]"></script>
+  <script src="app.js"></script>
+</body>
+</html>
