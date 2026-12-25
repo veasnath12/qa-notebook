@@ -174,7 +174,7 @@ function renderEmptyState() {
   content.innerHTML = `<div class="empty-state">
     <div class="empty-icon">&#128218;</div>
     <p>No entry selected.</p>
-    <p class="muted">Click <strong>+ New Entry</strong> to start recording.</p>
+    <p class="muted">Click <strong>+</strong> to start recording.</p>
   </div>`;
 }
 

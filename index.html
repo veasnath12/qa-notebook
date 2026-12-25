@@ -16,11 +16,13 @@
       <span class="logo-sub">Notebook</span>
       <button class="btn-theme" id="btnTheme" title="Toggle theme">🌙</button>
     </div>
-    <button class="btn-new" id="btnNew">+ New Entry</button>
     <div class="search-wrap">
       <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" />
     </div>
     <ul class="entry-list" id="entryList"></ul>
+    <button class="btn-new" id="btnNew" title="New entry" aria-label="New entry">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+    </button>
   </div>
   <div class="sidebar-resizer" id="sidebarResizer"></div>
 
@@ -40,7 +42,7 @@
       <div class="empty-state">
         <div class="empty-icon">&#128218;</div>
         <p>No entry selected.</p>
-        <p class="muted">Click <strong>+ New Entry</strong> to start recording.</p>
+        <p class="muted">Click <strong>+</strong> to start recording.</p>
       </div>
     </div>
 
