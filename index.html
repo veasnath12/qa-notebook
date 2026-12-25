@@ -19,6 +19,12 @@
     <div class="search-wrap">
       <input type="text" id="searchInput" placeholder="Search..." autocomplete="off" />
     </div>
+    <div class="level-filter" id="levelFilter" role="group" aria-label="Filter by level">
+      <button class="level-chip active" data-level="" aria-pressed="true">All</button>
+      <button class="level-chip" data-level="beginner" aria-pressed="false">Beginner</button>
+      <button class="level-chip" data-level="middle" aria-pressed="false">Middle</button>
+      <button class="level-chip" data-level="advanced" aria-pressed="false">Advanced</button>
+    </div>
     <ul class="entry-list" id="entryList"></ul>
     <button class="btn-new" id="btnNew" title="New entry" aria-label="New entry">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
@@ -55,9 +61,20 @@
         <label id="labelAnswer">Answer</label>
         <textarea id="inputAnswer" placeholder="What did Claude answer?"></textarea>
       </div>
-      <div class="editor-field">
-        <label><span id="labelTag">Tag</span> <span class="muted" id="labelTagOptional">(optional)</span></label>
-        <input type="text" id="inputTag" placeholder="e.g. Android, Kotlin, MVI" />
+      <div class="editor-row">
+        <div class="editor-field">
+          <label><span id="labelTag">Tag</span> <span class="muted" id="labelTagOptional">(optional)</span></label>
+          <input type="text" id="inputTag" placeholder="e.g. Android, Kotlin, MVI" />
+        </div>
+        <div class="editor-field">
+          <label for="inputLevel">Level <span class="muted">(optional)</span></label>
+          <select id="inputLevel">
+            <option value="">None</option>
+            <option value="beginner">Beginner</option>
+            <option value="middle">Middle</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
       </div>
       <div class="editor-actions">
         <button class="btn-cancel" id="btnCancel">Cancel</button>

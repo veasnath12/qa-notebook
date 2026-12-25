@@ -7,6 +7,7 @@ let entries = [];
 let activeId = null;
 let editingId = null;
 let mobileView = 'list';
+let activeLevel = '';
 
 const entryList    = document.getElementById('entryList');
 const content      = document.getElementById('content');
@@ -16,6 +17,8 @@ const topbarActions = document.getElementById('topbarActions');
 const inputQ       = document.getElementById('inputQuestion');
 const inputA       = document.getElementById('inputAnswer');
 const inputTag     = document.getElementById('inputTag');
+const inputLevel   = document.getElementById('inputLevel');
+const levelFilter  = document.getElementById('levelFilter');
 const searchInput  = document.getElementById('searchInput');
 const btnTheme     = document.getElementById('btnTheme');
 const btnBackMobile = document.getElementById('btnBackMobile');
@@ -95,12 +98,13 @@ function load() {
   // Merge: whichever copy of an entry was updated more recently wins —
   // a genuine local edit should win over a shipped file, but a shipped
   // file update should also win over a stale localStorage snapshot.
+  // Local copies saved before levels existed inherit the shipped level.
   const map = new Map();
   fromFile.forEach(e => map.set(e.id, e));
   fromStorage.forEach(e => {
     const existing = map.get(e.id);
     if (!existing || e.updatedAt >= existing.updatedAt) {
-      map.set(e.id, e);
+      map.set(e.id, { level: existing?.level, ...e });
     }
   });
   loadDeletedIds().forEach(id => map.delete(id));
@@ -141,9 +145,11 @@ function fmtDateShort(ts) {
 function renderList(filter = '') {
   const q = filter.toLowerCase();
   const filtered = entries.filter(e =>
-    e.question.toLowerCase().includes(q) ||
-    e.answer.toLowerCase().includes(q) ||
-    (e.tag || '').toLowerCase().includes(q)
+    (!activeLevel || e.level === activeLevel) && (
+      e.question.toLowerCase().includes(q) ||
+      e.answer.toLowerCase().includes(q) ||
+      (e.tag || '').toLowerCase().includes(q)
+    )
   );
 
   entryList.innerHTML = '';
@@ -168,6 +174,16 @@ function renderList(filter = '') {
       li.addEventListener('click', () => selectEntry(e.id));
       entryList.appendChild(li);
     });
+}
+
+function setLevelFilter(level) {
+  activeLevel = level;
+  levelFilter.querySelectorAll('.level-chip').forEach(chip => {
+    const isActive = chip.dataset.level === level;
+    chip.classList.toggle('active', isActive);
+    chip.setAttribute('aria-pressed', isActive);
+  });
+  renderList(searchInput.value);
 }
 
 function renderEmptyState() {
@@ -208,9 +224,10 @@ function showEditor(entry = null) {
     inputQ.value   = entry.question;
     inputA.value   = entry.answer;
     inputTag.value = entry.tag || '';
+    inputLevel.value = entry.level || '';
     editingId      = entry.id;
   } else {
-    inputQ.value = inputA.value = inputTag.value = '';
+    inputQ.value = inputA.value = inputTag.value = inputLevel.value = '';
     editingId = null;
   }
   editor.style.display = 'flex';
@@ -231,18 +248,19 @@ function saveEntry() {
     return;
   }
   const tag = inputTag.value.trim();
+  const level = inputLevel.value;
   const now = Date.now();
 
   if (editingId) {
     const idx = entries.findIndex(x => x.id === editingId);
     if (idx !== -1) {
-      entries[idx] = { ...entries[idx], question: q, answer: a, tag, updatedAt: now };
+      entries[idx] = { ...entries[idx], question: q, answer: a, tag, level, updatedAt: now };
       save();
       selectEntry(editingId);
       renderList(searchInput.value);
     }
   } else {
-    const entry = { id: genId(), question: q, answer: a, tag, createdAt: now, updatedAt: now };
+    const entry = { id: genId(), question: q, answer: a, tag, level, createdAt: now, updatedAt: now };
     entries.unshift(entry);
     save();
     selectEntry(entry.id);
@@ -459,6 +477,11 @@ document.getElementById('btnCancel').addEventListener('click', () => {
 });
 
 searchInput.addEventListener('input', () => renderList(searchInput.value));
+
+levelFilter.addEventListener('click', e => {
+  const chip = e.target.closest('.level-chip');
+  if (chip) setLevelFilter(chip.dataset.level);
+});
 
 btnTheme.addEventListener('click', toggleTheme);
 btnBackMobile.addEventListener('click', goBackToList);
